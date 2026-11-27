@@ -1,0 +1,258 @@
+{
+  "info": {
+    "name": "Murukku ERP - Complete API Collection (NIT Tiruchirappalli)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Login (Owner)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"owner\", \"password\": \"Test@1234\"}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login (Factory Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"factory_admin\", \"password\": \"Test@1234\"}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Benchmark Scenario",
+      "item": [
+        {
+          "name": "Step 1: Purchase 60 kg Flour",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"supplierId\": 1, \"purchaseDate\": \"2026-04-01\", \"referenceNumber\": \"PUR-FLOUR-60\", \"items\": [{\"itemType\": \"RAW_MATERIAL\", \"itemId\": 1, \"unitId\": 1, \"quantity\": 60, \"unitRate\": 45}]}"
+            },
+            "url": "{{baseUrl}}/purchases"
+          }
+        },
+        {
+          "name": "Step 2: Start 1 Production Batch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"bomId\": 1, \"runDate\": \"2026-04-02\", \"plannedBatches\": 1}"
+            },
+            "url": "{{baseUrl}}/production"
+          }
+        },
+        {
+          "name": "Step 3: Complete Run (Actual Consumption)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"goodOutput\": 188, \"damagedOutput\": 0, \"labourCost\": 1200, \"energyCost\": 600, \"actualConsumption\": [{\"itemType\": \"RAW_MATERIAL\", \"itemId\": 1, \"actualQty\": 40}, {\"itemType\": \"RAW_MATERIAL\", \"itemId\": 2, \"actualQty\": 10.5}, {\"itemType\": \"RAW_MATERIAL\", \"itemId\": 3, \"actualQty\": 1.2}, {\"itemType\": \"PACKAGING\", \"itemId\": 4, \"actualQty\": 194}, {\"itemType\": \"PACKAGING\", \"itemId\": 5, \"actualQty\": 9}]}"
+            },
+            "url": "{{baseUrl}}/production/1/complete"
+          }
+        },
+        {
+          "name": "Step 4: Check Stock Balances",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/inventory/balances"
+          }
+        },
+        {
+          "name": "Step 5: Create Order for Retailer A (150 pkts)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"customerId\": 1, \"items\": [{\"productId\": 1, \"quantity\": 150, \"unitPrice\": 50}]}"
+            },
+            "url": "{{baseUrl}}/orders"
+          }
+        },
+        {
+          "name": "Step 6: Generate GST Invoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"orderId\": 1}"
+            },
+            "url": "{{baseUrl}}/invoices"
+          }
+        },
+        {
+          "name": "Step 7: Record \u20b94,000 Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"customerId\": 1, \"paymentDate\": \"2026-04-05\", \"amount\": 4000, \"mode\": \"NEFT\", \"allocations\": [{\"invoiceId\": 1, \"allocatedAmount\": 4000}]}"
+            },
+            "url": "{{baseUrl}}/payments"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Reports & Audits",
+      "item": [
+        {
+          "name": "Sales Register (JSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/reports/sales-register"
+          }
+        },
+        {
+          "name": "Export Sales Register (Excel)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/reports/sales-register?format=excel"
+          }
+        },
+        {
+          "name": "GST Outward Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/reports/gst-summary"
+          }
+        },
+        {
+          "name": "Production Variance Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/reports/variance"
+          }
+        }
+      ]
+    }
+  ]
+}
